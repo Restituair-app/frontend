@@ -1,3 +1,4 @@
+import { PLAN_RULES_2027 } from '@/utils/subscriptionPlan';
 import { appParams } from '@/lib/app-params';
 
 const API_BASE_URL = (
@@ -299,7 +300,7 @@ const auth = {
 const entities = {
   NotaFiscal: {
     async filter(filter = {}, sort) {
-      return request('/notas-fiscais', {
+      return request(PLAN_RULES_2027 ? '/notas-fiscais/v2' : '/notas-fiscais', {
         query: {
           ...filter,
           sort,
@@ -331,11 +332,11 @@ const entities = {
 
 const legalModels = {
   async list() {
-    return request('/legal-models');
+    return request(PLAN_RULES_2027 ? '/legal-models/v2' : '/legal-models');
   },
 
   async get(id) {
-    return request(`/legal-models/${id}`);
+    return request(`/legal-models${PLAN_RULES_2027 ? "/v2" : ""}/${id}`);
   },
 };
 

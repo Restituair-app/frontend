@@ -43,7 +43,7 @@ export function isFreeYearLocked(userOrIsPremium, year) {
 }
 
 export function canDownloadIndividualNota(userOrIsPremium, nota) {
-  return Boolean(nota);
+  return Boolean(nota) && (!PLAN_RULES_2027 || hasBasicAccess(userOrIsPremium));
 }
 
 export function getSubscriptionLabel(userOrIsPremium) {
@@ -59,3 +59,5 @@ export function getSubscriptionLabel(userOrIsPremium) {
 
   return 'Plano Gratuito';
 }
+
+export const PLAN_RULES_2027 = import.meta.env.VITE_PLAN_RULES_2027 === 'true';

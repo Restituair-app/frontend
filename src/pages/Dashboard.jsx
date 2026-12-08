@@ -1,3 +1,5 @@
+import { openSubscriptionCheckout } from '@/components/SubscriptionActions';
+import { PLAN_RULES_2027 } from '@/utils/subscriptionPlan';
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
@@ -111,6 +113,8 @@ export default function Dashboard() {
 
   const isPremium = hasPremiumAccess(currentUser);
   const isBasicOrPremium = hasBasicAccess(currentUser);
+  const canUseModels = PLAN_RULES_2027 ? isPremium : isBasicOrPremium;
+  const checkout = (plan) => openSubscriptionCheckout(plan).catch(error => alert(error.message));
   const lockedYearMessage = 'Ano bloqueado no plano Free. Assine Basic ou Premium para acessar este histórico.';
 
   const notasFiltradas = notas.filter((nota) => {
@@ -319,10 +323,10 @@ export default function Dashboard() {
                       </Button>
                     </Link>
                   ) : (
-                    <div
-                      role="button"
-                      aria-disabled="true"
-                      className="relative flex h-auto w-full cursor-not-allowed items-center overflow-hidden rounded-2xl border border-blue-200 bg-white/80 p-3 pr-8 text-left shadow-sm dark:border-blue-400/20 dark:bg-slate-900/70"
+                    <button
+                      type="button"
+                      onClick={() => checkout('premium')}
+                      className="relative flex h-auto w-full cursor-pointer items-center overflow-hidden rounded-2xl border border-blue-200 bg-white/80 p-3 pr-8 text-left shadow-sm dark:border-blue-400/20 dark:bg-slate-900/70"
                     >
                       <span className="pointer-events-none absolute right-2 top-1.5 inline-flex items-center gap-0.5 text-[7px] font-bold uppercase tracking-wide text-amber-500/65 dark:text-amber-300/65">
                         <Crown className="h-2 w-2" /> Premium
@@ -334,7 +338,7 @@ export default function Dashboard() {
                         <span className="text-sm font-semibold text-slate-950 dark:text-slate-50">Auditoria Trimestral</span>
                         <span className="text-xs font-normal text-muted-foreground">Solicite análise das notas restituíveis.</span>
                       </span>
-                    </div>
+                    </button>
                   )}
                 </div>
               </TooltipTrigger>
@@ -348,14 +352,14 @@ export default function Dashboard() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <div className="w-full">
-                  {isBasicOrPremium ? (
+                  {canUseModels ? (
                     <Link to={createPageUrl('ModelosJuridicos')} className="block w-full">
                       <Button
                         variant="outline"
                         className="group relative h-auto w-full justify-start overflow-hidden rounded-2xl border-blue-200 bg-white/80 p-3 pr-8 text-left shadow-sm transition-all hover:border-blue-300 hover:bg-blue-50 dark:border-blue-400/20 dark:bg-slate-900/70 dark:hover:bg-slate-800"
                       >
                         <span className="pointer-events-none absolute right-2 top-1.5 inline-flex items-center gap-0.5 text-[7px] font-bold uppercase tracking-wide text-blue-600/70 dark:text-blue-300/75">
-                          <Crown className="h-2 w-2" /> Basic
+                          <Crown className="h-2 w-2" /> {PLAN_RULES_2027 ? 'Premium' : 'Basic'}
                         </span>
                         <span className="mr-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 to-blue-900 text-white shadow-sm">
                           <FileText className="h-4 w-4" />
@@ -367,13 +371,13 @@ export default function Dashboard() {
                       </Button>
                     </Link>
                   ) : (
-                    <div
-                      role="button"
-                      aria-disabled="true"
-                      className="relative flex h-auto w-full cursor-not-allowed items-center overflow-hidden rounded-2xl border border-blue-200 bg-white/80 p-3 pr-8 text-left shadow-sm dark:border-blue-400/20 dark:bg-slate-900/70"
+                    <button
+                      type="button"
+                      onClick={() => checkout('premium')}
+                      className="relative flex h-auto w-full cursor-pointer items-center overflow-hidden rounded-2xl border border-blue-200 bg-white/80 p-3 pr-8 text-left shadow-sm dark:border-blue-400/20 dark:bg-slate-900/70"
                     >
                       <span className="pointer-events-none absolute right-2 top-1.5 inline-flex items-center gap-0.5 text-[7px] font-bold uppercase tracking-wide text-blue-600/70 dark:text-blue-300/75">
-                        <Crown className="h-2 w-2" /> Basic
+                        <Crown className="h-2 w-2" /> {PLAN_RULES_2027 ? 'Premium' : 'Basic'}
                       </span>
                       <span className="mr-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 to-blue-900 text-white shadow-sm">
                         <FileText className="h-4 w-4" />
@@ -382,13 +386,13 @@ export default function Dashboard() {
                         <span className="text-sm font-semibold text-slate-950 dark:text-slate-50">Modelo de Requerimentos</span>
                         <span className="text-xs font-normal text-muted-foreground">Documentos jurídicos de apoio.</span>
                       </span>
-                    </div>
+                    </button>
                   )}
                 </div>
               </TooltipTrigger>
-              {!isBasicOrPremium ? (
+              {!canUseModels ? (
                 <TooltipContent>
-                  Disponível para assinantes Basic e Premium.
+                  {PLAN_RULES_2027 ? 'Disponível para assinantes Premium.' : 'Disponível para assinantes Plus e Premium.'}
                 </TooltipContent>
               ) : null}
             </Tooltip>
@@ -405,11 +409,11 @@ export default function Dashboard() {
                       </Button>
                     </Link>
                   ) : (
-                    <div className="relative flex h-auto w-full cursor-not-allowed items-center overflow-hidden rounded-2xl border border-blue-200 bg-white/80 p-3 pr-8 text-left shadow-sm dark:border-blue-400/20 dark:bg-slate-900/70">
+                    <button type="button" onClick={() => checkout('basic')} className="relative flex h-auto w-full cursor-pointer items-center overflow-hidden rounded-2xl border border-blue-200 bg-white/80 p-3 pr-8 text-left shadow-sm dark:border-blue-400/20 dark:bg-slate-900/70">
                       <span className="pointer-events-none absolute right-2 top-1.5 inline-flex items-center gap-0.5 text-[7px] font-bold uppercase tracking-wide text-sky-600/70"><Crown className="h-2 w-2" /> Basic</span>
                       <span className="mr-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 to-blue-900 text-white"><DollarSign className="h-4 w-4" /></span>
                       <span className="flex min-w-0 flex-col gap-0.5"><span className="text-sm font-semibold text-slate-950 dark:text-slate-50">Antecipe sua Restituição</span><span className="text-xs font-normal text-muted-foreground">Mediante análise e aprovação.</span></span>
-                    </div>
+                    </button>
                   )}
                 </div>
               </TooltipTrigger>

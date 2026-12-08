@@ -1,3 +1,4 @@
+import { hasBasicAccess as hasPaidReportAccess, PLAN_RULES_2027 } from '@/utils/subscriptionPlan';
 import React, { useState, useEffect, useMemo } from 'react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useQuery } from '@tanstack/react-query';
@@ -168,6 +169,7 @@ export default function Relatorios() {
   const getRestituivelLabel = (categoria) => (CATEGORIAS_DEDUTIVEIS.includes(categoria) ? 'Sim' : 'Não');
 
   const exportarCSV = () => {
+    if (PLAN_RULES_2027 && !hasPaidReportAccess(currentUser)) { window.location.assign('/premium'); return; }
     const headers = ['Data', 'Estabelecimento', 'Categoria', 'Restituível', 'Valor', 'CNPJ', 'Número Nota'];
     const rows = notasAno.map((nota) => [
     nota.data_emissao,
@@ -189,6 +191,7 @@ export default function Relatorios() {
   };
 
   const exportarInformePDF = async () => {
+    if (PLAN_RULES_2027 && !hasPaidReportAccess(currentUser)) { window.location.assign('/premium'); return; }
     const { default: jsPDF } = await import('jspdf');
     const doc = new jsPDF({ orientation: 'landscape' });
 
@@ -286,6 +289,7 @@ export default function Relatorios() {
   };
 
   const exportarInformeRestituicao = () => {
+    if (PLAN_RULES_2027 && !hasPaidReportAccess(currentUser)) { window.location.assign('/premium'); return; }
     const mesesNomes = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 
     const notasDedutiveis = notasAno
@@ -333,6 +337,7 @@ export default function Relatorios() {
   const [baixandoArquivos, setBaixandoArquivos] = useState(false);
 
   const abrirModalComprovantes = () => {
+    if (PLAN_RULES_2027 && !hasPaidReportAccess(currentUser)) { window.location.assign('/premium'); return; }
     setAnoComprovantes(anoSelecionado);
     setMesesComprovantes([new Date().getMonth()]);
     setComprovantesModalOpen(true);
@@ -442,6 +447,15 @@ export default function Relatorios() {
     borderRadius: '10px',
     color: isDarkMode ? '#e2e8f0' : '#0f172a',
   };
+
+  if (PLAN_RULES_2027 && currentUser && !hasPaidReportAccess(currentUser)) {
+    return (
+      <div className="mx-auto max-w-lg p-6 text-center">
+        <p className="mb-4">Relatórios disponíveis no Plus e no Premium.</p>
+        <a href="/premium" className="text-blue-600 underline">Ver planos</a>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 p-4 md:p-8">

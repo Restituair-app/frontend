@@ -1,3 +1,4 @@
+import SubscriptionActions from '@/components/SubscriptionActions';
 import { useRef, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, Upload, FileText, Settings, ArrowLeft } from 'lucide-react';
@@ -72,6 +73,7 @@ export default function AppLayout({ children, currentPageName }) {
           </button>
         </div>
       )}
+      {!isPublic && <SubscriptionActions />}
       <div className="flex-1">
         <main
           ref={mainRef}

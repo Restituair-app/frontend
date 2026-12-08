@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { hasBasicAccess } from '@/utils/subscriptionPlan';
+import { hasBasicAccess, hasPremiumAccess, PLAN_RULES_2027 } from '@/utils/subscriptionPlan';
 
 const formatBytes = (value) => {
   if (!Number.isFinite(value) || value <= 0) return '0 KB';
@@ -33,7 +33,7 @@ export default function ModelosJuridicos() {
     base44.auth.me().then(setCurrentUser).catch(() => {});
   }, []);
 
-  const hasAccess = hasBasicAccess(currentUser);
+  const hasAccess = PLAN_RULES_2027 ? hasPremiumAccess(currentUser) : hasBasicAccess(currentUser);
 
   useEffect(() => () => {
     if (previewUrl) URL.revokeObjectURL(previewUrl);

@@ -23,22 +23,30 @@ import {
 } from 'lucide-react';
 
 import { base44 } from '@/api/base44Client';
+import { openSubscriptionCheckout } from '@/components/SubscriptionActions';
 import { appLogo } from '@/brandAssets';
 
 const features = [
+  'Notas fiscais ilimitadas',
+  'Classificação por IA',
+  'Estimativa de restituição',
+  'Solicitação de antecipação da restituição',
   'Informe de restituição (PDF)',
   'Armazenamento de notas por 1 ano',
   'Relatório financeiro',
   'Download das notas enviadas',
   'Informe de restituição (Excel)',
   'Armazenamento de notas até 5 anos',
-  'Adicionar memórias',
   'Auditoria trimestral de notas restituíveis',
   'Modelos de requerimentos',
-  'Suporte',
+  'Suporte prioritário',
 ];
 
 const featureIcons = {
+  'Notas fiscais ilimitadas': FileText,
+  'Classificação por IA': Sparkles,
+  'Estimativa de restituição': BarChart3,
+  'Solicitação de antecipação da restituição': ReceiptText,
   'Informe de restituição (PDF)': ReceiptText,
   'Armazenamento de notas por 1 ano': CalendarClock,
   'Relatório financeiro': BarChart3,
@@ -48,17 +56,17 @@ const featureIcons = {
   'Adicionar memórias': ImagePlus,
   'Auditoria trimestral de notas restituíveis': FileSearch,
   'Modelos de requerimentos': FileSignature,
-  'Suporte': MessageCircle,
+  'Suporte prioritário': MessageCircle,
 };
 
 const plans = [
   {
     id: 'free',
-    name: 'Free',
+    name: 'Gratuito',
     eyebrow: 'Comece agora',
     price: 'R$ 0',
     period: '/mês',
-    description: 'Para organizar suas notas e emitir informes em PDF ou Excel sem custo.',
+    description: 'Organize suas notas e descubra seu potencial de restituição.',
     iconCluster: [FileText, HardDrive, BarChart3],
     aura: 'from-slate-200 via-white to-blue-100 dark:from-slate-900 dark:via-slate-800 dark:to-blue-950',
     shellGlow: 'bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.25),transparent_42%),linear-gradient(135deg,rgba(255,255,255,0.92),rgba(226,232,240,0.82))] dark:bg-[radial-gradient(circle_at_top_left,rgba(96,165,250,0.18),transparent_45%),linear-gradient(135deg,rgba(15,23,42,0.92),rgba(2,6,23,0.86))]',
@@ -67,19 +75,11 @@ const plans = [
     featureIcon: 'bg-slate-100 text-slate-600 dark:bg-white/8 dark:text-slate-300',
     button: 'border-slate-300 text-slate-700 hover:border-slate-500 hover:bg-slate-50/80 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/10',
     cta: 'Plano gratuito',
-    covered: [
-      'Informe de restituição (PDF)',
-      'Armazenamento de notas por 1 ano',
-      'Relatório financeiro',
-      'Download das notas enviadas',
-      'Informe de restituição (Excel)',
-      'Adicionar memórias',
-      'Suporte',
-    ],
+    covered: ['Armazenamento de notas por 1 ano', 'Notas fiscais ilimitadas', 'Classificação por IA', 'Estimativa de restituição'],
   },
   {
     id: 'basic',
-    name: 'Basic',
+    name: 'Restitua Plus',
     eyebrow: 'Mais controle',
     price: 'R$ 9,90',
     period: '/mês',
@@ -91,7 +91,7 @@ const plans = [
     iconBox: 'border border-blue-400/45 bg-white/10 text-blue-700 shadow-blue-500/10 backdrop-blur dark:border-blue-200/25 dark:bg-white/8 dark:text-blue-100',
     featureIcon: 'bg-blue-50 text-blue-700 dark:bg-blue-400/10 dark:text-blue-200',
     button: 'border-blue-500 text-blue-700 hover:bg-blue-50 dark:border-blue-300/60 dark:text-blue-100 dark:hover:bg-blue-400/10',
-    cta: 'Assinar Basic',
+    cta: 'Quero ser Plus',
     plan: 'basic',
     covered: [
       'Informe de restituição (PDF)',
@@ -99,13 +99,15 @@ const plans = [
       'Download das notas enviadas',
       'Informe de restituição (Excel)',
       'Armazenamento de notas até 5 anos',
-      'Adicionar memórias',
-      'Suporte',
+      'Notas fiscais ilimitadas',
+      'Classificação por IA',
+      'Estimativa de restituição',
+      'Solicitação de antecipação da restituição',
     ],
   },
   {
     id: 'premium',
-    name: 'Premium',
+    name: 'Restitua Premium',
     eyebrow: 'Experiência completa',
     price: 'R$ 29,90',
     period: '/mês',
@@ -117,7 +119,7 @@ const plans = [
     iconBox: 'border border-amber-400/50 bg-white/10 text-amber-700 shadow-amber-500/10 backdrop-blur dark:border-amber-200/30 dark:bg-white/8 dark:text-amber-100',
     featureIcon: 'bg-amber-50 text-amber-700 dark:bg-amber-300/10 dark:text-amber-200',
     button: 'border-amber-500 text-amber-700 hover:bg-amber-50 dark:border-amber-300/70 dark:text-amber-100 dark:hover:bg-amber-300/10',
-    cta: 'Assinar Premium',
+    cta: 'Quero ser Premium',
     plan: 'premium',
     featured: true,
     covered: [
@@ -126,10 +128,13 @@ const plans = [
       'Download das notas enviadas',
       'Informe de restituição (Excel)',
       'Armazenamento de notas até 5 anos',
-      'Adicionar memórias',
+      'Notas fiscais ilimitadas',
+      'Classificação por IA',
+      'Estimativa de restituição',
+      'Solicitação de antecipação da restituição',
       'Auditoria trimestral de notas restituíveis',
       'Modelos de requerimentos',
-      'Suporte',
+      'Suporte prioritário',
     ],
   },
 ];
@@ -240,7 +245,7 @@ function PlanCard({ plan, loadingPlan, onCheckout }) {
             {loadingPlan === plan.plan ? 'Ativando...' : plan.cta}
           </button>
         ) : (
-          <div className="mt-7 h-12" aria-hidden="true" />
+          <Link to="/Login" className="mt-7 inline-flex h-12 items-center justify-center rounded-2xl border border-slate-300 font-semibold text-slate-800 dark:text-white">Começar grátis</Link>
         )}
       </div>
     </article>
@@ -254,8 +259,7 @@ export default function PremiumPage() {
     setLoadingPlan(plan);
 
     try {
-      const response = await base44.billing.createCheckout({ plan });
-      window.location.href = response?.checkoutUrl || `/premium?checkout=mock&plan=${plan}&status=success`;
+      await openSubscriptionCheckout(plan);
     } catch (error) {
       if (error?.status === 401) {
         base44.auth.redirectToLogin(`${window.location.origin}/premium`);
@@ -312,12 +316,39 @@ export default function PremiumPage() {
           })}
         </section>
 
+        <p className="mt-6 text-center text-sm text-slate-200">Condições previstas para maio de 2027.</p>
         <section className="-mx-4 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:mt-10 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
           {plans.map((plan) => (
             <div key={plan.id} className="w-[82vw] max-w-[24rem] shrink-0 snap-center md:w-auto md:max-w-none">
               <PlanCard plan={plan} loadingPlan={loadingPlan} onCheckout={handleCheckout} />
             </div>
           ))}
+        </section>
+        <section className="mt-8 overflow-x-auto rounded-2xl bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+          <table className="w-full min-w-[36rem] text-sm">
+            <caption className="p-4 text-left text-lg font-semibold">Compare os planos</caption>
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-700">
+                <th scope="col" className="p-3 text-left">Funcionalidade</th>
+                {plans.map(plan => <th scope="col" key={plan.id} className="p-3">{plan.name}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {features.filter(feature => !feature.startsWith('Armazenamento')).concat('Armazenamento').map(feature => (
+                <tr key={feature} className="border-b border-slate-100 dark:border-slate-800">
+                  <th scope="row" className="p-3 text-left font-medium">{feature}</th>
+                  {plans.map(plan => (
+                    <td key={plan.id} className="p-3 text-center">
+                      {feature === 'Armazenamento' ? (plan.id === 'free' ? '1 ano' : '5 anos') : plan.covered.includes(feature)
+                        ? <CheckCircle2 aria-label="Incluído" className="mx-auto h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                        : <span aria-label="Indisponível">–</span>}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+              <tr><th scope="row" className="p-3 text-left">Mensalidade</th>{plans.map(plan => <td key={plan.id} className="p-3 text-center font-semibold">{plan.price}</td>)}</tr>
+            </tbody>
+          </table>
         </section>
 
       </main>
