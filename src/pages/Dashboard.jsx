@@ -1,4 +1,4 @@
-import { openSubscriptionCheckout } from '@/components/SubscriptionActions';
+import SubscriptionActions, { openSubscriptionCheckout } from '@/components/SubscriptionActions';
 import { PLAN_RULES_2027 } from '@/utils/subscriptionPlan';
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -148,7 +148,7 @@ export default function Dashboard() {
           </div>
         </div>
       )}
-      <div className="fixed top-0 left-0 right-0 z-40 bg-background/95 backdrop-blur border-b border-border">
+      <div className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
           <img
             src={appLogo}
@@ -222,7 +222,8 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto pt-24 md:pt-28 p-4 md:p-6 lg:p-8">
+      <SubscriptionActions />
+      <div className="max-w-7xl mx-auto p-4 md:p-6 lg:p-8">
         <div className="mb-8">
           <h1 className="text-base md:text-lg font-medium text-muted-foreground">
             Organize suas despesas para solicitar a restituição do Imposto de Renda

@@ -73,7 +73,7 @@ export default function AppLayout({ children, currentPageName }) {
           </button>
         </div>
       )}
-      {!isPublic && <SubscriptionActions />}
+      {!isPublic && !['/', '/dashboard'].includes(location.pathname.toLowerCase()) && <SubscriptionActions />}
       <div className="flex-1">
         <main
           ref={mainRef}
