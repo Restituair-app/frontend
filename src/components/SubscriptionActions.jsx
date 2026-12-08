@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Crown, UserRound } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
-import { hasBasicAccess, hasPremiumAccess } from '@/utils/subscriptionPlan';
+import { getSubscriptionTier, SUBSCRIPTION_TIERS } from '@/utils/subscriptionPlan';
 import { base44 } from '@/api/base44Client';
 
 export async function openSubscriptionCheckout(plan) {
@@ -27,14 +27,14 @@ export default function SubscriptionActions() {
     }
   }
 
-  if (!user || hasPremiumAccess(user)) return null;
+  if (!user || getSubscriptionTier(user) !== SUBSCRIPTION_TIERS.FREE) return null;
 
   return (
     <div className="mx-auto w-full max-w-lg px-4 py-3 text-center">
-      <div className={hasBasicAccess(user) ? 'grid gap-2' : 'grid grid-cols-2 gap-2'}>
-        {!hasBasicAccess(user) && <button type="button" disabled={Boolean(pending)} onClick={() => checkout('basic')} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-2 text-sm font-semibold text-white disabled:opacity-60">
+      <div className="grid grid-cols-2 gap-2">
+        <button type="button" disabled={Boolean(pending)} onClick={() => checkout('basic')} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-2 text-sm font-semibold text-white disabled:opacity-60">
           <UserRound size={16} /> {pending === 'basic' ? 'Abrindo…' : 'Assinar o Plus'}
-        </button>}
+        </button>
         <button type="button" disabled={Boolean(pending)} onClick={() => checkout('premium')} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-amber-800 px-2 text-sm font-semibold text-white disabled:opacity-60">
           <Crown size={16} /> {pending === 'premium' ? 'Abrindo…' : 'Assinar o Premium'}
         </button>
