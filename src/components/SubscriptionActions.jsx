@@ -35,7 +35,7 @@ export default function SubscriptionActions() {
         <button type="button" disabled={Boolean(pending)} onClick={() => checkout('basic')} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-2 text-sm font-semibold text-white disabled:opacity-60">
           <UserRound size={16} /> {pending === 'basic' ? 'Abrindo…' : 'Assinar o Plus'}
         </button>
-        <button type="button" disabled={Boolean(pending)} onClick={() => checkout('premium')} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-amber-800 px-2 text-sm font-semibold text-white disabled:opacity-60">
+        <button type="button" disabled={Boolean(pending)} onClick={() => checkout('premium')} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#BD7808] px-2 text-sm font-bold text-white hover:bg-[#A66707] disabled:opacity-60">
           <Crown size={16} /> {pending === 'premium' ? 'Abrindo…' : 'Assinar o Premium'}
         </button>
       </div>
