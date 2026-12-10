@@ -200,7 +200,7 @@ export default function Configuracoes() {
                       onClick={() => handleCheckout(SUBSCRIPTION_TIERS.BASIC)}
                     >
                       <User className="h-4 w-4" />
-                      {billingLoading === SUBSCRIPTION_TIERS.BASIC ? 'Ativando...' : 'Assinar Basic'}
+                      {billingLoading === SUBSCRIPTION_TIERS.BASIC ? 'Ativando...' : 'Assinar Plus'}
                     </Button>
                     <Button
                       type="button"

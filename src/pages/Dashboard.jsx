@@ -115,7 +115,7 @@ export default function Dashboard() {
   const isBasicOrPremium = hasBasicAccess(currentUser);
   const canUseModels = PLAN_RULES_2027 ? isPremium : isBasicOrPremium;
   const checkout = (plan) => openSubscriptionCheckout(plan).catch(error => alert(error.message));
-  const lockedYearMessage = 'Ano bloqueado no plano Free. Assine Basic ou Premium para acessar este histórico.';
+  const lockedYearMessage = 'Ano bloqueado no plano Free. Assine Plus ou Premium para acessar este histórico.';
 
   const notasFiltradas = notas.filter((nota) => {
     const anoNota = new Date(nota.data_emissao).getFullYear();
@@ -360,7 +360,7 @@ export default function Dashboard() {
                         className="group relative h-auto w-full justify-start overflow-hidden rounded-2xl border-blue-200 bg-white/80 p-3 pr-8 text-left shadow-sm transition-all hover:border-blue-300 hover:bg-blue-50 dark:border-blue-400/20 dark:bg-slate-900/70 dark:hover:bg-slate-800"
                       >
                         <span className="pointer-events-none absolute right-2 top-1.5 inline-flex items-center gap-0.5 text-[7px] font-bold uppercase tracking-wide text-blue-600/70 dark:text-blue-300/75">
-                          <Crown className="h-2 w-2" /> {PLAN_RULES_2027 ? 'Premium' : 'Basic'}
+                          <Crown className="h-2 w-2" /> {PLAN_RULES_2027 ? 'Premium' : 'Plus'}
                         </span>
                         <span className="mr-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 to-blue-900 text-white shadow-sm">
                           <FileText className="h-4 w-4" />
@@ -374,11 +374,11 @@ export default function Dashboard() {
                   ) : (
                     <button
                       type="button"
-                      onClick={() => checkout('premium')}
+                      onClick={() => checkout(PLAN_RULES_2027 ? 'premium' : 'basic')}
                       className="relative flex h-auto w-full cursor-pointer items-center overflow-hidden rounded-2xl border border-blue-200 bg-white/80 p-3 pr-8 text-left shadow-sm dark:border-blue-400/20 dark:bg-slate-900/70"
                     >
                       <span className="pointer-events-none absolute right-2 top-1.5 inline-flex items-center gap-0.5 text-[7px] font-bold uppercase tracking-wide text-blue-600/70 dark:text-blue-300/75">
-                        <Crown className="h-2 w-2" /> {PLAN_RULES_2027 ? 'Premium' : 'Basic'}
+                        <Crown className="h-2 w-2" /> {PLAN_RULES_2027 ? 'Premium' : 'Plus'}
                       </span>
                       <span className="mr-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 to-blue-900 text-white shadow-sm">
                         <FileText className="h-4 w-4" />
@@ -404,21 +404,21 @@ export default function Dashboard() {
                   {isBasicOrPremium ? (
                     <Link to={createPageUrl('AntecipacaoRestituicao')} className="block w-full">
                       <Button variant="outline" className="group relative h-auto w-full justify-start overflow-hidden rounded-2xl border-blue-200 bg-white/80 p-3 pr-8 text-left shadow-sm transition-all hover:border-blue-300 hover:bg-blue-50 dark:border-blue-400/20 dark:bg-slate-900/70 dark:hover:bg-slate-800">
-                        <span className="pointer-events-none absolute right-2 top-1.5 inline-flex items-center gap-0.5 text-[7px] font-bold uppercase tracking-wide text-sky-600/70 dark:text-sky-300/70"><Crown className="h-2 w-2" /> Basic</span>
+                        <span className="pointer-events-none absolute right-2 top-1.5 inline-flex items-center gap-0.5 text-[7px] font-bold uppercase tracking-wide text-sky-600/70 dark:text-sky-300/70"><Crown className="h-2 w-2" /> Plus</span>
                         <span className="mr-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 to-blue-900 text-white"><DollarSign className="h-4 w-4" /></span>
                         <span className="flex min-w-0 flex-col gap-0.5"><span className="text-sm font-semibold text-slate-950 dark:text-slate-50">Antecipe sua Restituição</span><span className="text-xs font-normal text-muted-foreground">Mediante análise e aprovação.</span></span>
                       </Button>
                     </Link>
                   ) : (
                     <button type="button" onClick={() => checkout('basic')} className="relative flex h-auto w-full cursor-pointer items-center overflow-hidden rounded-2xl border border-blue-200 bg-white/80 p-3 pr-8 text-left shadow-sm dark:border-blue-400/20 dark:bg-slate-900/70">
-                      <span className="pointer-events-none absolute right-2 top-1.5 inline-flex items-center gap-0.5 text-[7px] font-bold uppercase tracking-wide text-sky-600/70"><Crown className="h-2 w-2" /> Basic</span>
+                      <span className="pointer-events-none absolute right-2 top-1.5 inline-flex items-center gap-0.5 text-[7px] font-bold uppercase tracking-wide text-sky-600/70"><Crown className="h-2 w-2" /> Plus</span>
                       <span className="mr-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 to-blue-900 text-white"><DollarSign className="h-4 w-4" /></span>
                       <span className="flex min-w-0 flex-col gap-0.5"><span className="text-sm font-semibold text-slate-950 dark:text-slate-50">Antecipe sua Restituição</span><span className="text-xs font-normal text-muted-foreground">Mediante análise e aprovação.</span></span>
                     </button>
                   )}
                 </div>
               </TooltipTrigger>
-              {!isBasicOrPremium ? <TooltipContent>Disponível para assinantes Basic e Premium, mediante envio da documentação solicitada, recebimento de restituição na última declaração de IR e apresentação de fiador ou seguro-fiança.</TooltipContent> : null}
+              {!isBasicOrPremium ? <TooltipContent>Disponível para assinantes Plus e Premium, mediante envio da documentação solicitada, recebimento de restituição na última declaração de IR e apresentação de fiador ou seguro-fiança.</TooltipContent> : null}
             </Tooltip>
           </TooltipProvider>
         </div>

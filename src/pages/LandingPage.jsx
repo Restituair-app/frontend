@@ -1,3 +1,4 @@
+import AppStoreLinks from '@/components/AppStoreLinks';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
@@ -6,7 +7,7 @@ import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { appLogo } from '@/brandAssets';
 import { CATEGORY_INFO_CONTENT } from '@/constants/category-info-content';
 import {
-  Shield, Sparkles, CheckCircle,
+  Shield, CheckCircle,
   ArrowRight, BarChart3, Upload, Heart, Smile, GraduationCap, Landmark, Scale, Users,
   Check, X, Info, ShieldCheck, Star, Menu, ChevronRight, FileText, LockKeyhole,
   ScanLine, FolderCheck, Calculator, XIcon } from
@@ -217,10 +218,6 @@ export default function LandingPage() {
           <div className="pointer-events-none absolute -left-44 bottom-0 h-96 w-96 rounded-full bg-blue-200/40 blur-3xl" />
           <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[1.08fr_.92fr]">
             <div>
-              <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#175cd3]/15 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#175cd3]">
-                <Sparkles className="h-4 w-4" />
-                Organização fiscal inteligente
-              </div>
               <h1 className="max-w-3xl text-[clamp(2.6rem,5.2vw,4.8rem)] font-medium leading-[1.04] tracking-[-0.035em] text-[#10213b]">
                 Sua nota fiscal vale mais.
               </h1>
@@ -236,7 +233,11 @@ export default function LandingPage() {
                   <Link to="/premium">Conhecer os planos</Link>
                 </Button>
               </div>
-              <div className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-slate-600">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <AppStoreLinks compact />
+                <Link to="/app" className="text-sm font-medium text-[#175cd3] hover:underline">Conheça o app</Link>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-slate-600">
                 <span className="flex items-center gap-2"><LockKeyhole className="h-4 w-4 text-emerald-600" />Dados protegidos</span>
               </div>
             </div>

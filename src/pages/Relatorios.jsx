@@ -479,7 +479,7 @@ export default function Relatorios() {
                   onValueChange={(v) => {
                     const nextYear = Number(v);
                     if (isFreeYearLocked(currentUser, nextYear)) {
-                      toast.info('Ano bloqueado no plano Free. Assine Basic ou Premium para acessar este histórico.');
+                      toast.info('Ano bloqueado no plano Free. Assine Plus ou Premium para acessar este histórico.');
                       return;
                     }
                     setAnoSelecionado(nextYear);

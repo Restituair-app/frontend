@@ -50,7 +50,7 @@ export function getSubscriptionLabel(userOrIsPremium) {
   const tier = getSubscriptionTier(userOrIsPremium);
 
   if (tier === SUBSCRIPTION_TIERS.BASIC) {
-    return 'Plano Basic';
+    return 'Plano Plus';
   }
 
   if (tier === SUBSCRIPTION_TIERS.PREMIUM) {

@@ -38,10 +38,10 @@ export default function WarrantyInfoModal({ open, onClose }) {
           <section className="mt-4 rounded-2xl border border-emerald-100 bg-emerald-50 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/30">
             <div className="mb-2 flex items-center gap-2 text-emerald-800 dark:text-emerald-200">
               <Archive className="h-5 w-5" />
-              <h3 className="text-sm font-extrabold">Basic e Premium</h3>
+              <h3 className="text-sm font-extrabold">Plus e Premium</h3>
             </div>
             <p className="text-sm font-semibold leading-relaxed text-slate-700 dark:text-slate-200">
-              No plano Basic e Premium você tem a nota fiscal armazenada por um período maior que 12 meses. Assim, a garantia do produto fica acessível por mais tempo.
+              No plano Plus e Premium você tem a nota fiscal armazenada por um período maior que 12 meses. Assim, a garantia do produto fica acessível por mais tempo.
             </p>
           </section>
 

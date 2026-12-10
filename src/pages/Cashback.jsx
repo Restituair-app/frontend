@@ -16,7 +16,7 @@ const formatCents = (value = 0) => new Intl.NumberFormat('pt-BR', { style: 'curr
 const maskPixKey = (value = '') => value.includes('@') ? `${value.slice(0, 2)}***@${value.split('@')[1]}` : value.length > 7 ? `${value.slice(0, 4)}***${value.slice(-3)}` : value;
 const CASHBACK_TERMS_SUMMARY = [
   'O cashback é um benefício promocional do Restitua e não representa restituição do Imposto de Renda nem garantia de dedução fiscal.',
-  'A participação é exclusiva para usuários Basic ou Premium, com cadastro ativo, aceite dos termos e dados verdadeiros e atualizados.',
+  'A participação é exclusiva para usuários Plus ou Premium, com cadastro ativo, aceite dos termos e dados verdadeiros e atualizados.',
   'Somente documentos válidos, legíveis e vinculados ao usuário, dependentes ou pessoas permitidas pela legislação podem ser considerados.',
   'Apenas despesas realizadas a partir de 01/09/2026 podem gerar cashback.',
   'Notas fiscais restituíveis aprovadas podem gerar até 1% de cashback, limitado a R$ 10.000 em notas elegíveis por mês.',
@@ -90,7 +90,7 @@ export default function Cashback() {
             <CardContent className="space-y-4 p-6">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400/15 text-amber-200"><Wallet /></div>
               <h1 className="text-xl font-bold">Programa Cashback</h1>
-              <p className="text-sm text-slate-300">Cashback está disponível para usuários Basic e Premium.</p>
+              <p className="text-sm text-slate-300">Cashback está disponível para usuários Plus e Premium.</p>
               <Link to="/premium"><Button>Ver planos</Button></Link>
             </CardContent>
           </Card>
